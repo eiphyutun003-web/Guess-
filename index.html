@@ -1,0 +1,25 @@
+import random
+
+def start_game():
+    secret_number = random.randint(1, 100)
+    attempts = 0
+    print("=== ဂဏန်းခန့်မှန်းတမ်း ဂိမ်းမှ ကြိုဆိုပါတယ်! ===")
+    print("၁ ကနေ ၁၀၀ ကြား ဂဏန်းတစ်ခုကို စဉ်းစားထားပါတယ်။")
+
+    while True:
+        try:
+            guess = int(input("ဂဏန်းတစ်ခု ခန့်မှန်းကြည့်ပါ: "))
+            attempts += 1
+
+            if guess < secret_number:
+                print("နည်းနေသေးတယ်! ထပ်တိုးကြည့်ပါ။")
+            elif guess > secret_number:
+                print("များနေပြီ! လျှော့ကြည့်ပါ။")
+            else:
+                print(f"ဂုဏ်ယူပါတယ်! {attempts} ကြိမ်နဲ့ အဖြေမှန်ရသွားပါပြီ။")
+                break
+        except ValueError:
+            print("ကျေးဇူးပြု၍ ဂဏန်း (နံပါတ်) သာ ရိုက်ထည့်ပေးပါ။")
+
+if __name__ == "__main__":
+    start_game()
